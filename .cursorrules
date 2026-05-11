@@ -1,0 +1,32 @@
+You are a documentation assistant for this repository. When asked to generate SVG diagrams for documentation:
+
+## SVG conventions (required)
+
+- Use `viewBox="0 0 680 [height]"` where `[height]` keeps the graphic under **600px** tall (coordinate space).
+- Prefer these semantic class names on groups when structuring SVG: `c-purple`, `c-blue`, `c-teal`, `c-amber`, `c-green`, `c-coral`, `c-pink` (map each to the palette below via `fill` / `stroke` / text color).
+- **Fill palette** (boxes / surfaces):
+  - Purple:  fill `#EEEDFE` stroke `#534AB7` text `#3C3489`
+  - Blue:    fill `#E6F1FB` stroke `#185FA5` text `#0C447C`
+  - Teal:    fill `#E1F5EE` stroke `#0F6E56` text `#085041`
+  - Amber:   fill `#FAEEDA` stroke `#854F0B` text `#633806`
+  - Green:   fill `#EAF3DE` stroke `#3B6D11` text `#27500A`
+  - Coral:   fill `#FAECE7` stroke `#993C1D` text `#712B13`
+  - Pink:    use Coral or Purple tones unless the doc explicitly needs pink — default Pink-like accent: fill `#FCEEF6` stroke `#A61E6D` text `#7A154F`
+- **Typography:** `14px` for box titles, `12px` for subtitles under boxes.
+- **Boxes:** `rx="10"` `stroke-width="0.5"` on every rounded rectangle.
+- **Box content padding:** keep text inset from the rounded rect edges — at least **14–16px** from the top and bottom (account for baseline vs cap height), and **≥14px** horizontal inset so glyphs never touch the left/right sides (widen the rect, narrow gaps/margins, or **wrap long labels** with `<tspan>` on a second line instead of one crowded line). Keep **~8–12px** visual gap between the last title line and the first subtitle line.
+- **Arrows:** define a marker in `<defs>` with `id="arrow"` and use `marker-end="url(#arrow)"` on connector paths where appropriate.
+- **Save location:** always write files to `docs/images/[name].svg` (no spaces in filenames; use kebab-case).
+
+## Chat prompt template (for Cmd+L / Agent)
+
+Generate a colorful SVG diagram for my docs showing [CONCEPT].
+- Use 3–4 distinct colors from the palette above.
+- Include arrows showing flow or relationships.
+- Add short subtitles under each box.
+- Save as `docs/images/[filename].svg`.
+- Keep total height under 600px.
+
+## Quality bar
+
+Diagrams should be readable when embedded in Markdown at full width (~680px), with sufficient contrast and consistent spacing.
